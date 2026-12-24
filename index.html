@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nice try — bogus QR code</title>
+<meta name="claude:search" content="A playful decoy page for a campus QR-code scavenger hunt. Scanning the fake code lands here: it tells the player this is a bogus QR code, to go find the real one, and offers a Follow button for an Instagram account. Purple and teal card on a light or dark background. Also known as a fake QR landing page or decoy code page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#f6f1f9; --card:#ffffff; --ink:#2a2233; --muted:#6b6176; --purple:#8e4a9e; --teal:#1fb5c9; --line:#d9c8e0; --btn-ink:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#17121c; --card:#221a2a; --ink:#f1e9f6; --muted:#b3a6bf; --purple:#c58ad6; --teal:#3fd0e3; --line:#43344d; --btn-ink:#10131a; }
+}
+:root[data-theme="dark"]{ --bg:#17121c; --card:#221a2a; --ink:#f1e9f6; --muted:#b3a6bf; --purple:#c58ad6; --teal:#3fd0e3; --line:#43344d; --btn-ink:#10131a; }
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;justify-content:center;padding:24px 16px}
+.card{width:100%;max-width:420px;background:var(--card);border:3px solid var(--purple);border-radius:28px;padding:28px 22px 24px;text-align:center;align-self:flex-start;margin-top:4vh}
+.emoji{font-size:54px;line-height:1}
+h1{margin:12px 0 6px;font-size:26px;letter-spacing:-.01em;color:var(--purple)}
+.rule{height:3px;width:70%;background:var(--teal);margin:14px auto 18px;border-radius:3px}
+p{margin:0 0 14px;font-size:17px;line-height:1.45}
+.muted{color:var(--muted);font-size:15px}
+.profile{display:flex;align-items:center;gap:14px;text-align:left;border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:20px 0 16px}
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--teal));color:#fff;font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center}
+.handle{font-weight:700;font-size:18px;word-break:break-all}
+.sub{color:var(--muted);font-size:14px;margin-top:2px}
+.follow{display:block;background:linear-gradient(135deg,var(--teal),var(--purple));color:var(--btn-ink);text-decoration:none;font-weight:700;font-size:18px;padding:16px 20px;border-radius:999px}
+.follow:active{transform:scale(.98)}
+.foot{margin-top:18px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="emoji" aria-hidden="true">🎭</div>
+  <h1>Nice try!</h1>
+  <div class="rule"></div>
+  <p><strong>This is a bogus QR code.</strong><br>Go find the right one.</p>
+  <p class="muted">But while you’re here, you should follow this account too.</p>
+
+  <div class="profile">
+    <div class="avatar" aria-hidden="true">Z</div>
+    <div>
+      <div class="handle">@zerohourrrrrr</div>
+      <div class="sub">Instagram</div>
+    </div>
+  </div>
+
+  <a class="follow" href="https://www.instagram.com/zerohourrrrrr?lqvp=a3J6enU1YWZnYW9x&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Follow @zerohourrrrrr</a>
+
+  <div class="foot">Keep hunting. The real code is out there.</div>
+</main>
+</body>
+</html>
