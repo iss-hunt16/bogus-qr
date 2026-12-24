@@ -31,6 +31,14 @@ p{margin:0 0 14px;font-size:17px;line-height:1.45}
 .follow{display:block;background:linear-gradient(135deg,var(--teal),var(--purple));color:var(--btn-ink);text-decoration:none;font-weight:700;font-size:18px;padding:16px 20px;border-radius:999px}
 .follow:active{transform:scale(.98)}
 .foot{margin-top:18px;font-size:13px;color:var(--muted)}
+.feed{margin-top:22px;text-align:left;border-top:1.5px solid var(--line);padding-top:16px}
+.feed h2{margin:0 0 10px;font-size:15px;color:var(--purple);letter-spacing:.02em;text-transform:uppercase}
+.feed ul{list-style:none;margin:0;padding:0}
+.feed li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.feed li:last-child{border-bottom:0}
+.feed .when{color:var(--muted);white-space:nowrap}
+.feed .empty{color:var(--muted);font-size:14px}
+.feed .note{margin-top:8px;font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -52,6 +60,61 @@ p{margin:0 0 14px;font-size:17px;line-height:1.45}
   <a class="follow" href="https://www.instagram.com/zerohourrrrrr?lqvp=a3J6enU1YWZnYW9x&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Follow @zerohourrrrrr</a>
 
   <div class="foot">Keep hunting. The real code is out there.</div>
+
+  <section class="feed" aria-live="polite">
+    <h2>Recent scans</h2>
+    <ul id="feed"><li class="empty">Loading…</li></ul>
+    <div class="note">Anonymous: only the device type and time are shown.</div>
+  </section>
 </main>
+<script>
+(function(){
+  var URL_='https://udfrtodncszdkdybllks.supabase.co/rest/v1/scans';
+  var KEY='sb_publishable_bunqS2x-OcAe5yiOaoXPNA_Afq5YWDO';
+  var H={apikey:KEY,Authorization:'Bearer '+KEY};
+  var OK=['iPhone','iPad','Android phone','Android tablet','Windows PC','Mac','Linux PC','Other device'];
+  function device(){
+    var u=navigator.userAgent||'';
+    if(/iPhone|iPod/.test(u))return 'iPhone';
+    if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return 'iPad';
+    if(/Android/.test(u))return /Mobile/.test(u)?'Android phone':'Android tablet';
+    if(/Windows/.test(u))return 'Windows PC';
+    if(/Macintosh|Mac OS X/.test(u))return 'Mac';
+    if(/Linux|X11|CrOS/.test(u))return 'Linux PC';
+    return 'Other device';
+  }
+  function ago(t){
+    var s=Math.max(0,Math.round((Date.now()-new Date(t).getTime())/1000));
+    if(s<45)return 'just now';
+    var m=Math.round(s/60); if(m<60)return m+' min ago';
+    var h=Math.round(m/60); if(h<24)return h+' h ago';
+    return Math.round(h/24)+' d ago';
+  }
+  function render(rows){
+    var ul=document.getElementById('feed'); ul.textContent='';
+    if(!rows.length){var e=document.createElement('li');e.className='empty';e.textContent='No scans yet. You’re first!';ul.appendChild(e);return;}
+    rows.forEach(function(r){
+      if(OK.indexOf(r.device)<0)return;
+      var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
+      a.textContent='Someone on '+(/^(iPhone|iPad|Mac)$/.test(r.device)?'an ':'a ')+r.device;
+      b.className='when'; b.textContent=ago(r.created_at);
+      li.appendChild(a);li.appendChild(b);ul.appendChild(li);
+    });
+  }
+  function load(){
+    return fetch(URL_+'?select=device,created_at&order=created_at.desc&limit=8',{headers:H})
+      .then(function(r){return r.json();}).then(render)
+      .catch(function(){var ul=document.getElementById('feed');ul.textContent='';var e=document.createElement('li');e.className='empty';e.textContent='Activity unavailable right now.';ul.appendChild(e);});
+  }
+  var seen=false; try{seen=sessionStorage.getItem('scanLogged')==='1';}catch(e){}
+  if(seen){load();}
+  else{
+    fetch(URL_,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({device:device()})})
+      .then(function(){try{sessionStorage.setItem('scanLogged','1');}catch(e){}})
+      .catch(function(){}).then(load);
+  }
+  setInterval(load,20000);
+})();
+</script>
 </body>
 </html>
